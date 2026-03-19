@@ -1,0 +1,63 @@
+# 这是 notify.py 的本地配置模板。
+# 使用方式：
+# 1. 复制当前文件为同级目录下的 config.toml
+# 2. 按需修改下面的配置项
+#
+# 例如：
+#   cp codex_hooks/config.example.toml codex_hooks/config.toml
+#
+# 注意：
+# 这个文件是 codex_hooks/notify.py 自己读取的本地配置，
+# 不是 ~/.codex/config.toml。
+#
+# Codex CLI 全局配置里仍然需要这一行，让 Codex 调用当前脚本：
+# notify = ["python3", "codex_hooks/notify.py"]
+
+[desktop]
+# 使用 terminal-notifier 时激活的应用 Bundle ID。
+# 常见终端：
+# iTerm2: com.googlecode.iterm2
+# Terminal: com.apple.Terminal
+app = "com.googlecode.iterm2"
+
+[voice]
+# 是否开启人声通知。
+enabled = true
+
+# 语音素材目录。
+# 相对路径会按 codex_hooks/ 目录解析。
+# 如果目录里存在 complete.wav / confirm.wav / warning.wav / error.wav / stopped.wav，
+# notify.py 会优先播放这些固定音频。
+sounds_dir = "sounds"
+
+# 当找不到固定音频素材时，回退到 macOS say 使用的声音。
+# Tingting 是比较适合中文提示的女声。
+say_voice = "Tingting"
+
+# macOS say 的语速。
+say_rate = 210
+
+[wecom]
+# 企业微信消息推送 webhook 地址。
+# 不需要企微通知时保持为空字符串即可。
+webhook = ""
+
+# 企微消息类型。
+# 支持：
+# - "markdown"
+# - "text"
+msgtype = "markdown"
+
+# 企微 webhook 请求超时时间，单位秒。
+timeout = 5
+
+[logging]
+# 可选：把 Codex 原始通知负载写入日志文件。
+# 留空表示不记录。
+#
+# 可以填绝对路径，例如：
+# payload_log = "/Users/你的用户名/.codex/notify-log.jsonl"
+#
+# 也可以填相对路径，例如：
+# payload_log = "notify-log.jsonl"
+payload_log = ""
